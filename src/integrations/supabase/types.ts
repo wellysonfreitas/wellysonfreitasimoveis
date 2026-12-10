@@ -14,13 +14,83 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      leads: {
+        Row: {
+          created_at: string
+          id: string
+          interest: string
+          message: string | null
+          name: string
+          phone: string
+          property_name: string | null
+          property_slug: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          interest: string
+          message?: string | null
+          name: string
+          phone: string
+          property_name?: string | null
+          property_slug?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          interest?: string
+          message?: string | null
+          name?: string
+          phone?: string
+          property_name?: string | null
+          property_slug?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leads_property_slug_fkey"
+            columns: ["property_slug"]
+            isOneToOne: false
+            referencedRelation: "property_segments"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      property_segments: {
+        Row: {
+          property_name: string
+          segmento: string
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          property_name: string
+          segmento: string
+          slug: string
+        }
+        Update: {
+          property_name?: string
+          segmento?: string
+          slug?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      submit_lead: {
+        Args: {
+          p_honeypot?: string
+          p_interest: string
+          p_message?: string
+          p_name: string
+          p_phone: string
+          p_property_slug?: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never

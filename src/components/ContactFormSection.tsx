@@ -1,277 +1,48 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Send, CheckCircle2 } from "lucide-react";
-import { z } from "zod";
+import { CheckCircle2, Send, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { toast } from "@/hooks/use-toast";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { supabase } from "@/integrations/supabase/client";
+import { interests, leadSchema, interestForSegment, leadWhatsappUrl } from "@/lib/leads";
+import type { Property } from "@/data/properties";
 
-const schema = z.object({
-  nome: z.string().trim().min(2, "Informe seu nome").max(100),
-  telefone: z.string().trim().min(8, "Informe um telefone válido").max(20),
-  email: z.string().trim().email("E-mail inválido").max(255),
-  cidade: z.string().trim().min(2, "Informe a cidade").max(80),
-  faixa: z.string().min(1, "Selecione uma faixa"),
-  tipo: z.string().min(1, "Selecione um tipo"),
-  mensagem: z.string().trim().max(1000).optional().or(z.literal("")),
-});
-
-const WHATSAPP = "5581981509195";
-
-const encode = (data: Record<string, string>) =>
-  Object.keys(data)
-    .map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(data[k]))
-    .join("&");
-
-const ContactFormSection = () => {
-  const [sent, setSent] = useState(false);
+export function LeadForm({ property }: { property?: Property }) {
+  const [form, setForm] = useState({ name: "", phone: "", interest: property ? interestForSegment(property.segmento) : "", message: "" });
+  const [honeypot, setHoneypot] = useState("");
+  const [saved, setSaved] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({
-    nome: "",
-    telefone: "",
-    email: "",
-    cidade: "",
-    faixa: "",
-    tipo: "",
-    mensagem: "",
-  });
-
-  const onChange = (k: keyof typeof form, v: string) =>
-    setForm((f) => ({ ...f, [k]: v }));
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const parsed = schema.safeParse(form);
-    if (!parsed.success) {
-      toast({
-        title: "Verifique os campos",
-        description: parsed.error.errors[0]?.message ?? "Dados inválidos",
-        variant: "destructive",
-      });
-      return;
-    }
+  const [error, setError] = useState("");
+  const change = (key: keyof typeof form, value: string) => setForm((f) => ({ ...f, [key]: value }));
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault(); setError("");
+    const parsed = leadSchema.safeParse(form);
+    if (!parsed.success) { setError(parsed.error.errors[0]?.message ?? "Verifique seus dados."); return; }
     setLoading(true);
-
-    // Netlify Forms (funciona automaticamente quando publicado no Netlify)
     try {
-      await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: encode({ "form-name": "contato", ...form }),
-      });
-    } catch {
-      // silencioso — fallback via WhatsApp abaixo
-    }
-
-    // Fallback / notificação imediata via WhatsApp
-    const msg =
-      `Olá Wellyson! Vim pelo site.%0A%0A` +
-      `*Nome:* ${form.nome}%0A` +
-      `*Telefone:* ${form.telefone}%0A` +
-      `*E-mail:* ${form.email}%0A` +
-      `*Cidade de interesse:* ${form.cidade}%0A` +
-      `*Faixa de investimento:* ${form.faixa}%0A` +
-      `*Tipo de imóvel:* ${form.tipo}%0A` +
-      (form.mensagem ? `*Mensagem:* ${form.mensagem}` : "");
-    window.open(`https://wa.me/${WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
-
-    setSent(true);
-    setLoading(false);
+      const { data, error } = await supabase.rpc("submit_lead", { p_name: parsed.data.name, p_phone: parsed.data.phone, p_interest: parsed.data.interest, p_message: parsed.data.message ?? "", p_property_slug: property?.slug ?? undefined, p_honeypot: honeypot });
+      if (error || !data) throw new Error("Não foi possível salvar seu contato. Tente novamente em instantes.");
+      setSaved(true);
+    } catch (error) { setError(error instanceof Error ? error.message : "Não foi possível salvar seu contato. Tente novamente."); }
+    finally { setLoading(false); }
   };
-
-  return (
-    <section id="contato" className="section-padding bg-secondary/30">
-      <div className="container-narrow">
-        <div className="grid lg:grid-cols-5 gap-12 items-start">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-2 lg:sticky lg:top-28"
-          >
-            <span className="inline-block font-sans text-xs font-medium tracking-widest uppercase text-primary mb-4">
-              Fale comigo
-            </span>
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-medium text-foreground leading-tight mb-4">
-              Prefere que eu entre em contato com você?
-            </h2>
-            <p className="font-sans text-muted-foreground leading-relaxed">
-              Preencha as informações ao lado e retornarei o mais breve possível
-              para entender o que você procura e apresentar as melhores oportunidades
-              em Recife e no litoral de Pernambuco.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-3"
-          >
-            <div className="bg-card rounded-2xl shadow-xl border border-border/60 p-8 md:p-10">
-              {sent ? (
-                <div className="text-center py-10">
-                  <CheckCircle2 className="w-14 h-14 text-primary mx-auto mb-4" />
-                  <h3 className="font-serif text-2xl font-medium text-foreground mb-2">
-                    Recebido! Obrigado pelo contato.
-                  </h3>
-                  <p className="font-sans text-muted-foreground max-w-md mx-auto">
-                    Suas informações foram enviadas e uma conversa no WhatsApp foi
-                    aberta para agilizar o retorno. Em breve falamos.
-                  </p>
-                </div>
-              ) : (
-                <form
-                  name="contato"
-                  method="POST"
-                  data-netlify="true"
-                  data-netlify-honeypot="bot-field"
-                  onSubmit={handleSubmit}
-                  className="space-y-5"
-                >
-                  <input type="hidden" name="form-name" value="contato" />
-                  <p className="hidden">
-                    <label>
-                      Não preencher: <input name="bot-field" />
-                    </label>
-                  </p>
-
-                  <div className="grid md:grid-cols-2 gap-5">
-                    <div className="space-y-2">
-                      <Label htmlFor="nome">Nome</Label>
-                      <Input
-                        id="nome"
-                        name="nome"
-                        value={form.nome}
-                        onChange={(e) => onChange("nome", e.target.value)}
-                        placeholder="Seu nome completo"
-                        maxLength={100}
-                        required
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="telefone">Telefone / WhatsApp</Label>
-                      <Input
-                        id="telefone"
-                        name="telefone"
-                        type="tel"
-                        value={form.telefone}
-                        onChange={(e) => onChange("telefone", e.target.value)}
-                        placeholder="(81) 90000-0000"
-                        maxLength={20}
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-5">
-                    <div className="space-y-2">
-                      <Label htmlFor="email">E-mail</Label>
-                      <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value={form.email}
-                        onChange={(e) => onChange("email", e.target.value)}
-                        placeholder="voce@email.com"
-                        maxLength={255}
-                        required
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="cidade">Cidade de interesse</Label>
-                      <Input
-                        id="cidade"
-                        name="cidade"
-                        value={form.cidade}
-                        onChange={(e) => onChange("cidade", e.target.value)}
-                        placeholder="Ex: Recife, Porto de Galinhas"
-                        maxLength={80}
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-5">
-                    <div className="space-y-2">
-                      <Label htmlFor="faixa">Faixa de investimento</Label>
-                      <Select value={form.faixa} onValueChange={(v) => onChange("faixa", v)}>
-                        <SelectTrigger id="faixa">
-                          <SelectValue placeholder="Selecione uma faixa" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="Até R$ 300 mil">Até R$ 300 mil</SelectItem>
-                          <SelectItem value="R$ 300 mil a R$ 500 mil">R$ 300 mil a R$ 500 mil</SelectItem>
-                          <SelectItem value="R$ 500 mil a R$ 700 mil">R$ 500 mil a R$ 700 mil</SelectItem>
-                          <SelectItem value="R$ 700 mil a R$ 1 milhão">R$ 700 mil a R$ 1 milhão</SelectItem>
-                          <SelectItem value="Acima de R$ 1 milhão">Acima de R$ 1 milhão</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <input type="hidden" name="faixa" value={form.faixa} />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="tipo">Tipo de imóvel</Label>
-                      <Select value={form.tipo} onValueChange={(v) => onChange("tipo", v)}>
-                        <SelectTrigger id="tipo">
-                          <SelectValue placeholder="Selecione o tipo" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="Apartamento">Apartamento</SelectItem>
-                          <SelectItem value="Studio">Studio</SelectItem>
-                          <SelectItem value="Lançamento">Lançamento</SelectItem>
-                          <SelectItem value="Imóvel no litoral">Imóvel no litoral</SelectItem>
-                          <SelectItem value="Investimento / segunda residência">Investimento / segunda residência</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <input type="hidden" name="tipo" value={form.tipo} />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="mensagem">Mensagem (opcional)</Label>
-                    <Textarea
-                      id="mensagem"
-                      name="mensagem"
-                      value={form.mensagem}
-                      onChange={(e) => onChange("mensagem", e.target.value)}
-                      placeholder="Conte um pouco sobre o que você procura"
-                      maxLength={1000}
-                      rows={4}
-                    />
-                  </div>
-
-                  <Button
-                    type="submit"
-                    disabled={loading}
-                    size="lg"
-                    className="btn-gold w-full font-sans text-base font-medium gap-2 group"
-                  >
-                    {loading ? "Enviando..." : "Quero receber um contato"}
-                    <Send className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                  </Button>
-
-                  <p className="text-xs text-muted-foreground text-center">
-                    Ao enviar, você concorda em ser contatado(a) sobre oportunidades imobiliárias.
-                  </p>
-                </form>
-              )}
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-export default ContactFormSection;
+  const id = property?.slug ?? "geral";
+  const parsed = leadSchema.safeParse(form);
+  if (saved && parsed.success) return <div role="status" className="text-center py-8"><CheckCircle2 className="h-12 w-12 text-primary mx-auto mb-4" /><h3 className="font-serif text-2xl mb-3">Seu contato foi recebido.</h3><p className="text-muted-foreground mb-6">Retornarei para entender o que você procura. Se preferir conversar agora, continue no WhatsApp.</p><Button asChild className="btn-gold"><a href={leadWhatsappUrl(parsed.data, property?.name)} target="_blank" rel="noopener noreferrer"><MessageCircle />Continuar no WhatsApp</a></Button></div>;
+  return <form onSubmit={submit} className="space-y-5">
+    {property && <p className="text-sm border-b border-border pb-4 text-muted-foreground">Interesse em <strong className="text-foreground">{property.name}</strong></p>}
+    <div className="hidden" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></label></div>
+    <div className="space-y-2"><Label htmlFor={`nome-${id}`}>Nome</Label><Input id={`nome-${id}`} name="nome" autoComplete="name" value={form.name} onChange={(e) => change("name", e.target.value)} placeholder="Seu nome" maxLength={100} required /></div>
+    <div className="space-y-2"><Label htmlFor={`telefone-${id}`}>Telefone / WhatsApp</Label><Input id={`telefone-${id}`} name="telefone" type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={(e) => change("phone", e.target.value)} placeholder="(81) 99999-9999" maxLength={25} required /></div>
+    <div className="space-y-2"><Label htmlFor={`interesse-${id}`}>Tipo de interesse</Label><Select value={form.interest} onValueChange={(v) => change("interest", v)}><SelectTrigger id={`interesse-${id}`} className="h-auto min-h-10 text-left [&>span]:whitespace-normal"><SelectValue placeholder="Selecione seu interesse" /></SelectTrigger><SelectContent>{interests.map((i) => <SelectItem key={i} value={i}>{i}</SelectItem>)}</SelectContent></Select></div>
+    <div className="space-y-2"><Label htmlFor={`mensagem-${id}`}>Mensagem (opcional)</Label><Textarea id={`mensagem-${id}`} name="mensagem" value={form.message} onChange={(e) => change("message", e.target.value)} maxLength={1000} rows={3} placeholder="O que você procura?" /></div>
+    {error && <p role="alert" className="text-destructive text-sm">{error}</p>}
+    <Button disabled={loading} type="submit" className="btn-gold w-full h-12"><Send />{loading ? "Salvando seu contato..." : "Quero receber um contato"}</Button>
+    <p className="text-xs text-muted-foreground leading-relaxed">Ao enviar, você autoriza meu contato sobre o seu interesse imobiliário. Seus dados não são exibidos publicamente.</p>
+  </form>;
+}
+export default function ContactFormSection() {
+  return <section id="contato" className="section-padding bg-secondary/30 scroll-mt-20"><div className="container-narrow grid lg:grid-cols-5 gap-10 items-start"><div className="lg:col-span-2"><span className="text-primary text-xs uppercase font-medium">Fale comigo</span><h2 className="font-serif text-3xl md:text-4xl mt-4 mb-5">Prefere que eu entre em contato com você?</h2><p className="text-muted-foreground leading-relaxed">Conte o que você procura. Retornarei para apresentar uma seleção alinhada ao seu momento.</p></div><div className="lg:col-span-3 bg-card border border-border rounded-lg p-6 md:p-9"><LeadForm /></div></div></section>;
+}
