@@ -2,48 +2,39 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import wfLogo from "@/assets/wf-logo.png";
+import BrandLogo from "./BrandLogo";
 
-const Header = () => {
+const Header = ({ solid = false }: { solid?: boolean }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
-    { href: "#sobre", label: "Sobre" },
-    { href: "#servicos", label: "Consultoria" },
-    { href: "#imoveis", label: "Imóveis" },
-    { href: "#depoimentos", label: "Depoimentos" },
-    { href: "#contato", label: "Contato" },
+    { href: "/#imoveis", label: "Imóveis" },
+    { href: "/#sobre", label: "Sobre" },
+    { href: "/#contato", label: "Contato" },
   ];
 
   const whatsappLink = "https://wa.me/5581981509195?text=Olá, vim pelo site e gostaria de conversar sobre imóveis.";
 
   return (
     <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
+      initial={false}
       transition={{ duration: 0.6 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled ? "bg-background/95 backdrop-blur-md shadow-lg" : "bg-transparent"
+        isScrolled || solid ? "bg-background/95 backdrop-blur-md shadow-lg" : "bg-transparent"
       }`}
     >
       <div className="container-narrow">
         <div className="flex items-center justify-between h-20">
-          <a href="#" className="flex items-center gap-3">
-            <img
-              src={wfLogo}
-              alt="WF — Wellyson Freitas Imóveis"
-              className="h-10 w-auto rounded-sm object-contain"
-            />
-            <span className={`font-serif text-xl md:text-2xl font-semibold tracking-tight ${isScrolled ? "text-foreground" : "text-cream"}`}>
-              Wellyson Freitas<span className="text-primary">.</span>
-            </span>
+          <a href="/" className="flex items-center" aria-label="Wellyson Freitas — início">
+            <BrandLogo light={!isScrolled && !solid} />
           </a>
 
           <nav className="hidden md:flex items-center gap-8">
@@ -52,7 +43,7 @@ const Header = () => {
                 key={link.href}
                 href={link.href}
                 className={`font-sans text-sm font-medium transition-colors duration-300 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary hover:after:w-full after:transition-all after:duration-300 ${
-                  isScrolled ? "text-muted-foreground hover:text-foreground" : "text-cream/80 hover:text-cream"
+                  isScrolled || solid ? "text-muted-foreground hover:text-foreground" : "text-cream/80 hover:text-cream"
                 }`}
               >
                 {link.label}
@@ -65,13 +56,14 @@ const Header = () => {
             </Button>
           </nav>
 
-          <button
+          <Button variant="ghost" size="icon"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`md:hidden p-2 ${isScrolled ? "text-foreground" : "text-cream"}`}
+            className={`md:hidden ${isScrolled || solid ? "text-foreground" : "text-cream"}`}
             aria-label="Menu"
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          </Button>
         </div>
 
         {isMobileMenuOpen && (

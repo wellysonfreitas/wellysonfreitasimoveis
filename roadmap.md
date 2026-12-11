@@ -9,6 +9,6 @@ Escopo desta etapa: executar o briefing completo, não adicionar empreendimentos
 - [ ] Substituir o formulário por captura curta com leads persistentes e WhatsApp opcional.
 - [ ] Adicionar testes das regras de segmentação, remoção, preço e formulário.
 - [ ] Validar carregamento, fluxo principal, responsividade e eventuais erros.
-- [ ] Aplicar a logo indicada pelo usuário: wf-logo-horizontal-claro.svg e informar a limitação de prévias individuais de compartilhamento nesta hospedagem.
+- [ ] Aplicar a logo indicada pelo usuário: wf-logo-horizontal-claro-2.svg e informar a limitação de prévias individuais de compartilhamento nesta hospedagem.
 - [x] Adicionar os cinco empreendimentos do novo PDF do litoral: Ykaruá, Aurá, Green Sea, Maragogi Privilège e Sunset Beach Hall.
 - [x] Confirmar com o usuário os preços iniciais dos cinco novos — confirmados: manter os valores.

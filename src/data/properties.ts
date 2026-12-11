@@ -33,8 +33,9 @@ export const normalize = (value: string) => value.normalize("NFD").replace(/[\u0
 export function bedroomTypes(value = "") {
   const normalized = normalize(value);
   const result = /studio|flat/.test(normalized) ? ["studio"] : [];
-  const range = normalized.match(/(\d)\s+a\s+(\d)\s+quartos/);
-  const values = range ? Array.from({ length: Number(range[2]) - Number(range[1]) + 1 }, (_, i) => Number(range[1]) + i) : [...normalized.matchAll(/\d/g)].map((m) => Number(m[0]));
+  const bedroomText = normalized.includes("quarto") ? normalized.slice(0, normalized.lastIndexOf("quarto") + 6) : normalized;
+  const range = bedroomText.match(/(\d)\s+a\s+(\d)\s+quartos/);
+  const values = range ? Array.from({ length: Number(range[2]) - Number(range[1]) + 1 }, (_, i) => Number(range[1]) + i) : [...bedroomText.matchAll(/\d/g)].map((m) => Number(m[0]));
   for (const number of values) { const key = number >= 3 ? "3+" : String(number); if (!result.includes(key)) result.push(key); }
   return result;
 }

@@ -4,7 +4,6 @@ import AboutSection from "@/components/AboutSection";
 
 import PropertiesSection from "@/components/PropertiesSection";
 import DifferentialsSection from "@/components/DifferentialsSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
 import ContactFormSection from "@/components/ContactFormSection";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -15,10 +14,9 @@ const Index = () => {
       <Header />
       <main>
         <HeroSection />
+        <PropertiesSection />
         <AboutSection />
         <DifferentialsSection />
-        <PropertiesSection />
-        <TestimonialsSection />
         <ContactFormSection />
       </main>
       <Footer />

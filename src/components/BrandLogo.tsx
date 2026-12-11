@@ -1,4 +1,4 @@
-import logo from "@/assets/wf-logo-horizontal-claro.svg.asset.json";
+import logo from "@/assets/wf-logo-horizontal-claro-2.svg.asset.json";
 
 // Single source for both header states and footer; replace this asset to update the brand.
 export default function BrandLogo({ light = false }: { light?: boolean }) {

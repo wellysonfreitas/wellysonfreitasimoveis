@@ -26,7 +26,7 @@
     "name": "Orla Praia dos Carneiros",
     "location": "Praia dos Carneiros, PE",
     "description": "Frente mar em Carneiros, com entrega prevista para o 1º semestre de 2028. Estrutura de resort e alta demanda de temporada.",
-    "fullDescription": "O Orla Praia dos Carneiros oferece uma experiência de resort em uma das praias mais paradisíacas do Brasil: piscinas frente mar, academia com vista, deck e lazer completo. Há ainda uma última unidade de 2 quartos com 59m² por R$ 997.000.",
+    "fullDescription": "O Orla Praia dos Carneiros oferece uma experiência de resort em uma das praias mais paradisíacas do Brasil: piscinas frente mar, academia com vista, deck e lazer completo. Há ainda uma última unidade de 2 quartos com 59m² a partir de R$ 997.000.",
     "bedrooms": "2 a 6 quartos",
     "area": "59.67 a 218.05m²",
     "slug": "orla-praia-dos-carneiros",
@@ -310,7 +310,20 @@
     "imageFiles": [],
     "status": "Lançamento",
     "startingPrice": 419000.0,
-    "typologies": [],
+    "typologies": [
+      {
+        "type": "2 quartos, 1 suíte",
+        "area": "52,68 m²"
+      },
+      {
+        "type": "3 quartos, 1 suíte",
+        "area": "66,53 m²"
+      },
+      {
+        "type": "3 quartos, 2 suítes",
+        "area": "83,25 m²"
+      }
+    ],
     "amenities": [
       "Piscina",
       "Academia",
@@ -521,7 +534,16 @@
     "imageFiles": [],
     "status": "Lançamento",
     "startingPrice": 389000.0,
-    "typologies": [],
+    "typologies": [
+      {
+        "type": "Studio",
+        "area": "24,48 m²"
+      },
+      {
+        "type": "Garden",
+        "area": "34,81 m²"
+      }
+    ],
     "amenities": [
       "Piscina",
       "Academia",
@@ -548,7 +570,20 @@
     "imageFiles": [],
     "status": "Lançamento",
     "startingPrice": 389000.0,
-    "typologies": [],
+    "typologies": [
+      {
+        "type": "Studio",
+        "area": "22,50 a 40,72 m²"
+      },
+      {
+        "type": "1 quarto",
+        "area": "25,50 a 62,43 m²"
+      },
+      {
+        "type": "2 quartos",
+        "area": "39 a 84,35 m²"
+      }
+    ],
     "amenities": [
       "Piscina",
       "Coworking",
@@ -575,7 +610,20 @@
     "imageFiles": [],
     "status": "Lançamento",
     "startingPrice": 285000.0,
-    "typologies": [],
+    "typologies": [
+      {
+        "type": "Studio",
+        "area": "A partir de 22,60 m²"
+      },
+      {
+        "type": "1 quarto",
+        "area": "24,78 a 32 m²"
+      },
+      {
+        "type": "2 quartos duplex",
+        "area": "41,38 a 49,59 m²"
+      }
+    ],
     "amenities": [
       "Piscina",
       "Academia",
@@ -603,7 +651,20 @@
     "imageFiles": [],
     "status": "Lançamento",
     "startingPrice": 394272.0,
-    "typologies": [],
+    "typologies": [
+      {
+        "type": "Flat",
+        "area": "26,64 e 27,61 m²"
+      },
+      {
+        "type": "Garden",
+        "area": "36,68 m²"
+      },
+      {
+        "type": "Loft duplex",
+        "area": "49,23 m²"
+      }
+    ],
     "amenities": [
       "Piscina",
       "Academia",
@@ -632,7 +693,32 @@
     "imageFiles": [],
     "status": "Lançamento",
     "startingPrice": 347023.0,
-    "typologies": [],
+    "typologies": [
+      {
+        "type": "Studio",
+        "area": "32,48 m²"
+      },
+      {
+        "type": "Garden",
+        "area": "37,46 a 40,79 m²"
+      },
+      {
+        "type": "Flat duplex",
+        "area": "68,88 m²"
+      },
+      {
+        "type": "2 quartos",
+        "area": "90,53 a 97,45 m²"
+      },
+      {
+        "type": "Garden com piscina",
+        "area": "129,12 m²"
+      },
+      {
+        "type": "3 quartos duplex",
+        "area": "195,35 m²"
+      }
+    ],
     "amenities": [
       "Piscina",
       "Rooftop"
@@ -656,7 +742,12 @@
     "imageFiles": [],
     "status": "Lançamento",
     "startingPrice": 289000.0,
-    "typologies": [],
+    "typologies": [
+      {
+        "type": "Studio",
+        "area": "19,06 a 29,45 m²"
+      }
+    ],
     "amenities": [
       "Piscina",
       "Academia",
@@ -712,7 +803,24 @@
     "imageFiles": [],
     "status": "Lançamento",
     "startingPrice": 260000.0,
-    "typologies": [],
+    "typologies": [
+      {
+        "type": "Studio",
+        "area": "17 a 24 m²"
+      },
+      {
+        "type": "1 quarto",
+        "area": "33 m²"
+      },
+      {
+        "type": "2 quartos",
+        "area": "Aproximadamente 49 m²"
+      },
+      {
+        "type": "3 suítes",
+        "area": "161 a 165 m²"
+      }
+    ],
     "amenities": [
       "Rooftop",
       "Spa"

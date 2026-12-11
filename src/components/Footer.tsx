@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Phone, Instagram, MapPin, Mail, Linkedin, Facebook } from "lucide-react";
-import wfLogo from "@/assets/wf-logo.png";
+import BrandLogo from "./BrandLogo";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -10,17 +10,13 @@ const Footer = () => {
       <div className="container-narrow py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
             className="lg:col-span-2"
           >
-            <img
-              src={wfLogo}
-              alt="WF — Wellyson Freitas Imóveis"
-              className="h-12 w-auto rounded-sm object-contain mb-5"
-            />
+            <div className="mb-5"><BrandLogo light /></div>
             <h3 className="font-serif text-2xl font-semibold mb-4">
               Wellyson Freitas<span className="text-primary">.</span> Imóveis
             </h3>
@@ -77,7 +73,7 @@ const Footer = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
@@ -85,11 +81,11 @@ const Footer = () => {
             <h4 className="font-serif text-lg font-medium mb-4">Institucional</h4>
             <ul className="space-y-3">
               {[
-                { label: "Sobre", href: "#sobre" },
-                { label: "Serviços", href: "#servicos" },
-                { label: "Imóveis", href: "#imoveis" },
-                { label: "Financiamento", href: "#servicos" },
-                { label: "Contato", href: "#contato" },
+                { label: "Praia", href: "/?segmento=Praia#imoveis" },
+                { label: "Cidade — Moradia", href: "/?segmento=Cidade%20%E2%80%94%20Moradia#imoveis" },
+                { label: "Cidade — Investimento", href: "/?segmento=Cidade%20%E2%80%94%20Investimento#imoveis" },
+                { label: "Sobre", href: "/#sobre" },
+                { label: "Contato", href: "/#contato" },
               ].map((link) => (
                 <li key={link.label}>
                   <a
@@ -104,7 +100,7 @@ const Footer = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}

@@ -1,101 +1,14 @@
-import { motion } from "framer-motion";
-import { ShieldCheck, Compass, Handshake, BadgeCheck } from "lucide-react";
+import { ShieldCheck, Compass, Handshake, Instagram, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { whatsappUrl } from "@/data/properties";
 import consultantPhoto from "@/assets/consultant-photo.jpg";
 
-const AboutSection = () => {
-  const stats = [
-    { icon: Compass, value: "Recife & Litoral", label: "Atuação especializada" },
-    { icon: ShieldCheck, value: "CRECI 23.117", label: "Registro profissional" },
-    { icon: Handshake, value: "1:1", label: "Atendimento consultivo" },
-    { icon: BadgeCheck, value: "Ponta a ponta", label: "Da escolha à assinatura" },
-  ];
-
-  return (
-    <section id="sobre" className="section-padding bg-background">
-      <div className="container-narrow">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative"
-          >
-            <div className="relative aspect-[3/4] max-w-md mx-auto lg:mx-0">
-              <img
-                src={consultantPhoto}
-                alt="Wellyson Freitas - Consultor Imobiliário em Recife"
-                className="w-full h-full object-cover object-[center_25%] rounded-lg shadow-2xl"
-              />
-              <div className="absolute -bottom-4 -right-4 w-full h-full border-2 border-primary rounded-lg -z-10" />
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-6"
-          >
-            <span className="inline-block font-sans text-xs font-medium tracking-widest uppercase text-primary">
-              Sobre o consultor
-            </span>
-
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-medium text-foreground leading-tight">
-              Wellyson Freitas
-            </h2>
-
-            <div className="space-y-4 font-sans text-muted-foreground leading-relaxed">
-              <p>
-                Sou <strong className="text-foreground">Wellyson Freitas</strong>, consultor
-                imobiliário em <strong className="text-foreground">Recife e no litoral de Pernambuco</strong>,
-                especializado em ajudar quem deseja <strong className="text-foreground">morar bem</strong> ou
-                <strong className="text-foreground"> construir patrimônio</strong> através do mercado imobiliário.
-              </p>
-              <p>
-                Atendo clientes que buscam <strong className="text-foreground">apartamentos, studios e lançamentos</strong> nas
-                principais regiões de Recife, e investidores interessados em
-                <strong className="text-foreground"> imóveis no litoral</strong> — Porto de Galinhas, Muro Alto,
-                Carneiros e Tamandaré — para segunda residência ou renda com locação de temporada.
-              </p>
-              <p>
-                Meu trabalho é <strong className="text-foreground">consultivo</strong>: entendo o seu objetivo,
-                analiso o mercado, apresento apenas empreendimentos que fazem sentido para o seu perfil e
-                acompanho <strong className="text-foreground">cada etapa do processo</strong> — da escolha do
-                imóvel à análise de financiamento e à assinatura do contrato. Transparência, informação
-                clara e segurança em cada decisão.
-              </p>
-              <p className="text-sm">
-                Registro profissional: <strong className="text-foreground">CRECI 23.117</strong>.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6">
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="text-center"
-                >
-                  <stat.icon className="w-6 h-6 mx-auto mb-2 text-primary" />
-                  <div className="font-serif text-lg md:text-xl font-medium text-foreground leading-tight">
-                    {stat.value}
-                  </div>
-                  <div className="font-sans text-xs text-muted-foreground mt-1">
-                    {stat.label}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-export default AboutSection;
+export default function AboutSection() {
+  const facts = [{ icon: ShieldCheck, value: "CRECI 23.117" }, { icon: Compass, value: "Recife & Litoral" }, { icon: Handshake, value: "Atendimento 1:1" }];
+  return <section id="sobre" className="section-padding bg-background scroll-mt-20"><div className="container-narrow grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <div className="aspect-[3/4] w-full max-w-sm mx-auto lg:mx-0"><img src={consultantPhoto} alt="Wellyson Freitas — consultor imobiliário" width={600} height={800} loading="lazy" className="w-full h-full object-cover object-[center_25%] rounded-lg shadow-xl" /></div>
+    <div><span className="text-primary text-xs uppercase font-medium">Sobre o consultor</span><h2 className="font-serif text-3xl md:text-5xl mt-4 mb-6">Wellyson Freitas</h2><div className="text-muted-foreground leading-relaxed space-y-4"><p>Sou Wellyson Freitas, consultor imobiliário com CRECI 23.117. Atendo em Recife e no litoral de Pernambuco, ajudando você a escolher um imóvel que faça sentido para morar, investir ou aproveitar como segunda residência.</p><p>Meu atendimento é próximo e personalizado: escuto seus objetivos, apresento uma seleção criteriosa e acompanho você da escolha à assinatura do contrato, com transparência e orientação sobre financiamento quando necessário.</p></div>
+      <div className="grid grid-cols-3 gap-3 border-y border-border py-5 my-7">{facts.map((f) => <div key={f.value} className="text-center"><f.icon className="w-5 h-5 text-primary mx-auto mb-2" /><span className="text-xs md:text-sm font-medium">{f.value}</span></div>)}</div>
+      <div className="flex flex-wrap gap-3"><Button asChild className="btn-gold"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><MessageCircle />Falar comigo</a></Button><Button asChild variant="link" className="px-0 whitespace-normal text-left"><a href="https://www.instagram.com/wellysonfreitasimoveis/" target="_blank" rel="noopener noreferrer"><Instagram />@wellysonfreitasimoveis</a></Button></div>
+    </div></div></section>;
+}
