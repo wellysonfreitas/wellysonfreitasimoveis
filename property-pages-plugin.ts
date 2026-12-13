@@ -39,6 +39,7 @@ export function propertyPagesPlugin(): Plugin {
           this.emitFile({ type: "asset", fileName: imageName, source: fs.readFileSync(file) });
           this.emitFile({ type: "asset", fileName: `empreendimento/${record.slug}/index.html`, source: propertyMetadataHtml(html, record, `${baseUrl()}/${imageName}`, baseUrl()) });
         }
+        this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", ...records.map((r) => `empreendimento/${r.slug}`)].map((route) => `<url><loc>${baseUrl()}/${route}</loc></url>`).join("")}</urlset>` });
       },
     },
   };

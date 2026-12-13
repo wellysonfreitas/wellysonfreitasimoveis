@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://wellysonfreitasimoveis.lovable.app/sitemap.xml
+Sitemap: https://wellysonfreitasimoveis.netlify.app/sitemap.xml
