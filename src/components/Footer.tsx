@@ -128,7 +128,7 @@ const Footer = () => {
                 <Mail className="w-5 h-5 text-primary flex-shrink-0" />
                 <a
                   href="mailto:wellysonfreitasimoveis@gmail.com"
-                  className="font-sans text-sm text-cream/60 hover:text-primary transition-colors break-all"
+                  className="font-sans text-[13px] text-cream/60 hover:text-primary transition-colors whitespace-nowrap"
                 >
                   wellysonfreitasimoveis@gmail.com
                 </a>

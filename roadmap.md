@@ -1,16 +1,13 @@
-# Reformulação premium
+# Correções do portfólio
 
-Escopo desta etapa: executar o briefing completo, não adicionar empreendimentos e remover somente os 11 indicados. Preservar os cinco do litoral já cadastrados.
+Executar somente as correções solicitadas, sem adicionar ou remover empreendimentos e sem alterar a identidade visual.
 
-- [x] Migrar o portfólio para dados centralizados com três segmentos e remover os 11 empreendimentos listados.
-- [x] Adicionar busca, filtros combináveis, contador, estado vazio e cards padronizados.
-- [x] Criar páginas individuais com galeria, dados disponíveis, contato e relacionados.
-- [x] Atualizar logo/cabeçalho, hero, Sobre, diferenciais, navegação e remover depoimentos.
-- [x] Substituir o formulário por captura curta com leads persistentes e WhatsApp opcional.
-- [x] Adicionar testes das regras de segmentação, remoção, preço e formulário (24 testes passaram).
-- [x] Validar carregamento, fluxo principal, responsividade e eventuais erros (computador e celular, sem erros).
-- [x] Aplicar a logo indicada pelo usuário: wf-logo-horizontal-claro-2.svg, com contraste adaptado ao fundo.
-- [x] Preparar documentos estáticos de compartilhamento por imóvel e conferir título próprio no HTML servido.
-- [ ] Conferir a prévia final no WhatsApp após publicação externa — depende do deploy e cache do WhatsApp.
-- [x] Adicionar os cinco empreendimentos do novo PDF do litoral: Ykaruá, Aurá, Green Sea, Maragogi Privilège e Sunset Beach Hall.
-- [x] Confirmar com o usuário os preços iniciais dos cinco novos — confirmados: manter os valores.
+- [x] 1. Corrigir preços gerais e por tipologia de Aurá, Ykaruá, Green Sea, Maragogi Privilège, Millennium e Elevare.
+- [x] 2. Destacar no Green Sea que todas as unidades serão entregues mobiliadas e decoradas.
+- [x] 3. Cadastrar preço e status de Marano, KOA, Mauna e Nau.
+- [x] 4. Remover a entrega exata do Ykaruá e ocultar a coluna Valor quando não houver preços por tipologia.
+- [x] 5. Completar o lazer do Costa do Mar e corrigir sua previsão de entrega.
+- [x] 6. Fazer a busca abranger todos os segmentos, identificar os resultados e remover o filtro Segmento.
+- [x] 7. Padronizar áreas, impedir a quebra do e-mail e eliminar barras laterais nas fotos verticais.
+- [x] Validar as regras com 42 testes e conferir os fluxos no computador e no celular, sem erros no navegador.
+- [ ] Conferir a prévia final no WhatsApp após publicação externa — depende do deploy e do cache do WhatsApp.

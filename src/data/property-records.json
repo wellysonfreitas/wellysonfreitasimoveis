@@ -131,10 +131,21 @@
     "startingPrice": 710000.0,
     "typologies": [],
     "amenities": [
-      "Piscina"
+      "Complexo aquático com mais de 1.000 m² e Aquaplay Kids",
+      "Beach lounge",
+      "Drink lounge",
+      "Academia com vista para o mar",
+      "Espaço kids",
+      "Playground",
+      "Sala de jogos teen",
+      "Arena com 5 quadras de areia",
+      "Concierge 24h",
+      "Lavanderia",
+      "Transporte elétrico até a praia",
+      "Acesso ao Centro da Villa Carneiros (5 restaurantes e empório)"
     ],
     "builder": null,
-    "delivery": "o 2º semestre de 2026",
+    "delivery": "2º semestre de 2026",
     "condominium": null,
     "distances": [],
     "mapUrl": null
@@ -374,15 +385,15 @@
     "gallery": "millennium",
     "imageFiles": [],
     "status": "Lançamento",
-    "startingPrice": 316000.0,
+    "startingPrice": 371145.0,
     "typologies": [
       {
         "type": "Studio",
-        "startingPrice": 316000
+        "startingPrice": 371145
       },
       {
         "type": "2 quartos",
-        "startingPrice": 579000
+        "startingPrice": 614000
       }
     ],
     "amenities": [
@@ -406,19 +417,19 @@
     "gallery": "elevare",
     "imageFiles": [],
     "status": "Lançamento",
-    "startingPrice": 309000.0,
+    "startingPrice": 319000.0,
     "typologies": [
       {
         "type": "Studio",
-        "startingPrice": 309000
+        "startingPrice": 319000
       },
       {
         "type": "1 quarto",
-        "startingPrice": 359000
+        "startingPrice": 369000
       },
       {
         "type": "2 quartos",
-        "startingPrice": 545000
+        "startingPrice": 555000
       }
     ],
     "amenities": [
@@ -642,7 +653,7 @@
     "name": "Ykaruá Wellness Home",
     "location": "Praia de Peroba, Maragogi - AL",
     "description": "Lançamento pé na areia da Eternné em Maragogi, com 245 unidades, lago orgânico e 23 experiências de lazer wellness.",
-    "fullDescription": "O Ykaruá Wellness Home une arquitetura orgânica e conceito wellness na Praia de Peroba: spa e sauna, lago orgânico com deck, academia com vista panorâmica para o mar no rooftop, restaurante, bar do lago, coworking e piscinas entre jardins tropicais. Flats de 26,64 e 27,61m², garden com varanda gourmet de 36,68m² e loft duplex de 49,23m², com 50% do valor somente nas chaves. Entrega prevista para dezembro de 2030.",
+    "fullDescription": "O Ykaruá Wellness Home une arquitetura orgânica e conceito wellness na Praia de Peroba: spa e sauna, lago orgânico com deck, academia com vista panorâmica para o mar no rooftop, restaurante, bar do lago, coworking e piscinas entre jardins tropicais. Flats de 26,64 e 27,61m², garden com varanda gourmet de 36,68m² e loft duplex de 49,23m², com 50% do valor somente nas chaves.",
     "bedrooms": "Studio, 1 quarto e loft duplex",
     "area": "26.64 a 49.23m²",
     "slug": "ykarua-wellness-home",
@@ -650,7 +661,7 @@
     "gallery": "ykarua-wellness",
     "imageFiles": [],
     "status": "Lançamento",
-    "startingPrice": 394272.0,
+    "startingPrice": 394980.0,
     "typologies": [
       {
         "type": "Flat",
@@ -675,7 +686,7 @@
       "Sauna"
     ],
     "builder": "Eternné",
-    "delivery": "dezembro de 2030",
+    "delivery": "a confirmar",
     "condominium": null,
     "distances": [],
     "mapUrl": null
@@ -692,7 +703,7 @@
     "gallery": "maragogi-privilege",
     "imageFiles": [],
     "status": "Lançamento",
-    "startingPrice": 347023.0,
+    "startingPrice": 365041.14,
     "typologies": [
       {
         "type": "Studio",
@@ -733,7 +744,7 @@
     "name": "Aurá Beira-Mar",
     "location": "Praia de Tamandaré, PE",
     "description": "Pé na areia da Perfecta em Tamandaré, com studios premium, dois rooftops com vista mar e skybar.",
-    "fullDescription": "O Aurá Beira-Mar une arquitetura contemporânea e lazer elevado na beira-mar de Tamandaré, próximo à Vila Padre Arlindo: studios de 19,06 a 29,45m² com e sem varanda, rooftop com piscina, hidromassagem e deck elevado, skybar, redário, bistrô, academia, self market e lavanderia. Frente mar a partir de R$ 469.000 e laterais a partir de R$ 289.000, com excelente potencial de rentabilidade em locação por temporada.",
+    "fullDescription": "O Aurá Beira-Mar une arquitetura contemporânea e lazer elevado na beira-mar de Tamandaré, próximo à Vila Padre Arlindo: studios de 19,06 a 29,45m² com e sem varanda, rooftop com piscina, hidromassagem e deck elevado, skybar, redário, bistrô, academia, self market e lavanderia. Frente mar a partir de R$ 469.000 e laterais a partir de R$ 295.000, com excelente potencial de rentabilidade em locação por temporada.",
     "bedrooms": "Studio e 1 quarto",
     "area": "19.06 a 29.45m²",
     "slug": "aura-beira-mar",
@@ -741,7 +752,7 @@
     "gallery": "aura-beira-mar",
     "imageFiles": [],
     "status": "Lançamento",
-    "startingPrice": 289000.0,
+    "startingPrice": 295000.0,
     "typologies": [
       {
         "type": "Studio",
@@ -794,6 +805,7 @@
     "name": "Green Sea Oceanique",
     "location": "Praia de Peroba, Maragogi - AL",
     "description": "Home resort beira-mar da D'Albuquerque em Maragogi, com mall integrado, beach club e unidades entregues mobiliadas.",
+    "highlight": "Todas as unidades serão entregues mobiliadas e decoradas",
     "fullDescription": "O Green Sea Oceanique é um home resort de alto padrão com terreno de 137 mil m², mais de 5.400m² de lazer à beira-mar, beach club, parque aquático, mais de 13 quadras esportivas, spa, rooftops com sky pool privativa e Oceanique Mall integrado. Studios de 17 a 24m², 1 quarto de 33m², 2 quartos de aproximadamente 49m² e coberturas de 3 suítes de 161 a 165m², entregues 100% mobiliadas e equipadas. Obras iniciadas, com entrega prevista para novembro de 2030.",
     "bedrooms": "Studio, 1, 2 e 3 quartos",
     "area": "17 a 165m²",
@@ -802,7 +814,7 @@
     "gallery": "green-sea-oceanique",
     "imageFiles": [],
     "status": "Lançamento",
-    "startingPrice": 260000.0,
+    "startingPrice": 435342.26,
     "typologies": [
       {
         "type": "Studio",
@@ -844,8 +856,8 @@
     "imageFiles": [
       "property-marano.png"
     ],
-    "status": null,
-    "startingPrice": null,
+    "status": "Em obra",
+    "startingPrice": 509000.0,
     "typologies": [],
     "amenities": [
       "Varanda gourmet",
@@ -870,8 +882,8 @@
     "imageFiles": [
       "property-koa.jpeg"
     ],
-    "status": null,
-    "startingPrice": null,
+    "status": "Lançamento",
+    "startingPrice": 349000.0,
     "typologies": [],
     "amenities": [],
     "builder": null,
@@ -893,8 +905,8 @@
     "imageFiles": [
       "property-mauna.jpg"
     ],
-    "status": null,
-    "startingPrice": null,
+    "status": "Em obra",
+    "startingPrice": 229000.0,
     "typologies": [],
     "amenities": [],
     "builder": null,
@@ -916,8 +928,8 @@
     "imageFiles": [
       "property-nau.jpg"
     ],
-    "status": null,
-    "startingPrice": null,
+    "status": "Lançamento",
+    "startingPrice": 279000.0,
     "typologies": [],
     "amenities": [],
     "builder": null,

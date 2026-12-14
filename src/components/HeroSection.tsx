@@ -5,7 +5,7 @@ import { properties, whatsappUrl } from "@/data/properties";
 
 export default function HeroSection() {
   return <section className="relative min-h-[calc(100svh-48px)] flex items-center justify-center overflow-hidden bg-charcoal py-28 md:py-32">
-    <img src={heroBg} alt="Imóveis no litoral de Pernambuco" width={1920} height={1280} fetchPriority="high" loading="eager" className="absolute inset-0 w-full h-full object-cover" />
+    <img src={heroBg} alt="Imóveis no litoral de Pernambuco" width={1920} height={1280} loading="eager" className="absolute inset-0 w-full h-full object-cover" />
     <div className="absolute inset-0 bg-gradient-to-b from-charcoal/45 via-charcoal/55 to-charcoal/75" />
     <div className="relative z-10 container-narrow text-center w-full"><div className="max-w-4xl mx-auto">
       <span className="inline-block px-4 py-2 mb-6 text-xs font-medium uppercase bg-charcoal/80 text-cream border border-primary/60 rounded-sm">Consultoria Imobiliária • Recife & Litoral de PE</span>

@@ -6,7 +6,7 @@ export type PropertyStatus = "Lançamento" | "Em obra" | "Pronto";
 export interface Typology { type: string; area?: string; startingPrice?: number }
 export interface Property {
   slug: string; name: string; location: string; segmento: Segment;
-  description: string; fullDescription?: string; images: string[];
+  description: string; fullDescription?: string; highlight?: string; images: string[];
   status?: PropertyStatus; bedrooms?: string; area?: string; startingPrice?: number;
   typologies: Typology[]; amenities: string[]; builder?: string; delivery?: string;
   condominium?: number; distances: string[]; mapUrl?: string;
@@ -14,8 +14,19 @@ export interface Property {
 
 const images = import.meta.glob("/src/assets/**/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" }) as Record<string, string>;
 export function isSegment(value: string): value is Segment { return segments.some((s) => s === value); }
+export const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+export function formatAreaText(value?: string) {
+  if (!value) return value;
+  return value
+    .replace(/(\d{1,3})\.(\d{1,2})(?=\s*(?:m²|m2|a\b|e\b))/gi, "$1,$2")
+    .replace(/(\d(?:[.,]\d+)?)\s*(?:m²|m2)/gi, "$1 m²");
+}
 export const properties: Property[] = records.map((record) => ({
   ...record,
+  description: formatAreaText(record.description),
+  fullDescription: formatAreaText(record.fullDescription),
+  area: formatAreaText(record.area),
+  typologies: record.typologies.map((typology) => ({ ...typology, area: formatAreaText(typology.area) })),
   segmento: isSegment(record.segmento) ? record.segmento : "Praia",
   status: record.status === "Lançamento" || record.status === "Em obra" || record.status === "Pronto" ? record.status : undefined,
   startingPrice: record.startingPrice ?? undefined,
@@ -29,7 +40,6 @@ export const properties: Property[] = records.map((record) => ({
 export function formatPrice(price?: number | null) {
   return price == null ? undefined : `A partir de ${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: Number.isInteger(price) ? 0 : 2 }).format(price)}`;
 }
-export const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 export function bedroomTypes(value = "") {
   const normalized = normalize(value);
   const result = /studio|flat/.test(normalized) ? ["studio"] : [];
@@ -43,7 +53,7 @@ export interface Filters { search: string; segmento: Segment; price: string; typ
 export function filterProperties(items: Property[], filters: Filters) {
   const terms = normalize(filters.search).trim().split(/\s+/).filter(Boolean);
   return items.filter((p) => {
-    if (p.segmento !== filters.segmento) return false;
+    if (!terms.length && p.segmento !== filters.segmento) return false;
     if (!terms.every((term) => normalize(`${p.name} ${p.location}`).includes(term))) return false;
     if (filters.region && p.location !== filters.region) return false;
     if (filters.status && p.status !== filters.status) return false;
