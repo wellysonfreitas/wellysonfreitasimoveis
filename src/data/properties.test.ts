@@ -1,20 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { bedroomTypes, filterProperties, formatAreaText, formatPrice, properties, segments, type Filters } from "./properties";
+import { bedroomTypes, featuredProperties, filterProperties, formatAreaText, formatPrice, properties, segments, type Filters } from "./properties";
 
 const filters: Filters = { search: "", segmento: "Praia", price: "", typology: "", region: "", status: "" };
 const byName = (name: string) => properties.find((property) => property.name === name);
 
 describe("portfolio rules", () => {
-  it("preserves exactly 33 existing properties without additions", () => {
-    expect(properties).toHaveLength(33);
-    expect(new Set(properties.map((p) => p.slug)).size).toBe(33);
+  it("keeps the 33 existing properties and adds exactly six unique properties", () => {
+    expect(properties).toHaveLength(39);
+    expect(new Set(properties.map((p) => p.slug)).size).toBe(39);
   });
   it.each(["Vale Caxangá Golf Club", "Estilo Boa Viagem", "Wave Boa Viagem", "Pátio Camino", "Pátio Solare", "Vale dos Guararapes", "Pátio Horí", "Morata Living", "Viva Paineiras", "Candeias Life Club", "Vila Giovanna"])("removes %s from all portfolio consumers", (name) => {
     expect(properties.some((p) => p.name === name)).toBe(false);
   });
   it("assigns every property to exactly one of the three segments", () => {
     expect(segments).toEqual(["Praia", "Cidade — Moradia", "Cidade — Investimento"]);
-    expect(properties.filter((p) => p.segmento === "Praia")).toHaveLength(22);
+    expect(properties.filter((p) => p.segmento === "Praia")).toHaveLength(28);
     expect(properties.filter((p) => p.segmento === "Cidade — Moradia")).toHaveLength(9);
     expect(properties.filter((p) => p.segmento === "Cidade — Investimento").map((p) => p.name)).toEqual(["Millennium Urban Home", "Elevare Smart Home"]);
   });
@@ -100,5 +100,46 @@ describe("portfolio rules", () => {
   });
   it("has registered photos for every remaining property", () => {
     expect(properties.filter((p) => p.images.length === 0).map((p) => p.name)).toEqual([]);
+  });
+  it.each([
+    ["Sense Beach Hall", 299000, 15, "Lançamento"],
+    ["Naya Maragogi", 297000, 14, "Lançamento"],
+    ["Makai Acqua Resort", 389000, 17, "Pronto"],
+    ["Auguri Carneiros", 1409873, 16, "Em obra"],
+    ["Beach Class Manguinhos", 830710, 15, undefined],
+    ["My Beach Experience", 810000, 18, undefined],
+  ])("adds %s with its confirmed price, status and PDF gallery", (name, price, photoCount, status) => {
+    const property = byName(name);
+    expect(property?.startingPrice).toBe(price);
+    expect(property?.segmento).toBe("Praia");
+    expect(property?.status).toBe(status);
+    expect(property?.images).toHaveLength(photoCount);
+    expect(property?.images.every((image) => image.startsWith("/__l5e/assets-v1/"))).toBe(true);
+    expect(filterProperties(properties, { ...filters, search: name }).some((p) => p.slug === property?.slug)).toBe(true);
+  });
+  it("shows the six featured properties in the requested order without removing them from Praia", () => {
+    const featured = featuredProperties([...properties].reverse());
+    expect(featured.map((p) => p.name)).toEqual(["Sense Beach Hall", "Green Sea Oceanique", "Ykaruá Wellness Home", "Maragogi Privilège Residence", "Naya Maragogi", "Aurá Beira-Mar"]);
+    for (const property of featured) {
+      expect(filterProperties(properties, filters)).toContain(property);
+      expect(property).toBe(properties.find((p) => p.slug === property.slug));
+    }
+  });
+  it("keeps the eight Sense areas, its three starting prices and complete leisure information", () => {
+    const sense = byName("Sense Beach Hall");
+    expect(sense?.typologies.map((t) => t.area)).toEqual(["20,28–20,78 m²", "31,87–33,02 m²", "26,86–27,20 m²", "45,45–46,07 m²", "47,43 m²", "49,20 m²", "84,17 m²", "110,06 m²"]);
+    expect(sense?.fullDescription).toContain("Studios a partir de R$ 299.000, 1 quarto a partir de R$ 415.000 e 2 quartos a partir de R$ 739.000");
+    expect(sense?.builder).toBe("Fama");
+    expect(sense?.amenities).toHaveLength(14);
+  });
+  it("shows only the supplied new delivery date without making up other dates", () => {
+    expect(byName("Auguri Carneiros")?.delivery).toBe("abril de 2027");
+    for (const name of ["Sense Beach Hall", "Naya Maragogi", "Beach Class Manguinhos", "My Beach Experience"]) {
+      expect(byName(name)?.delivery).toBeUndefined();
+      expect(byName(name)?.description).not.toMatch(/entrega/i);
+    }
+  });
+  it("uses the owner's confirmed My Beach location", () => {
+    expect(byName("My Beach Experience")?.location).toBe("Praia de Muro Alto, Ipojuca - PE");
   });
 });

@@ -13,6 +13,12 @@ export interface Property {
 }
 
 const images = import.meta.glob("/src/assets/**/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" }) as Record<string, string>;
+const assetPointers = import.meta.glob("/src/assets/properties/**/*.asset.json", { eager: true, import: "default" }) as Record<string, { url: string }>;
+const portfolioImages = { ...images, ...Object.fromEntries(Object.entries(assetPointers).map(([path, asset]) => [path, asset.url])) };
+export const featuredSlugs = ["sense-beach-hall", "green-sea-oceanique", "ykarua-wellness-home", "maragogi-privilege-residence", "naya-maragogi", "aura-beira-mar"] as const;
+export function featuredProperties(items: Property[]) {
+  return featuredSlugs.map((slug) => items.find((property) => property.slug === slug)).filter((property): property is Property => Boolean(property));
+}
 export function isSegment(value: string): value is Segment { return segments.some((s) => s === value); }
 export const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 export function formatAreaText(value?: string) {
@@ -33,7 +39,7 @@ export const properties: Property[] = records.map((record) => ({
   builder: record.builder ?? undefined, delivery: record.delivery ?? undefined,
   condominium: record.condominium ?? undefined, mapUrl: record.mapUrl ?? undefined,
   images: record.gallery
-    ? Object.entries(images).filter(([path]) => path.includes(`/properties/${record.gallery}/`)).sort(([a], [b]) => a.localeCompare(b)).map(([, url]) => url)
+    ? Object.entries(portfolioImages).filter(([path]) => path.includes(`/properties/${record.gallery}/`)).sort(([a], [b]) => a.localeCompare(b)).map(([, url]) => url)
     : record.imageFiles.map((file) => images[`/src/assets/${file}`]).filter((url): url is string => Boolean(url)),
 }));
 

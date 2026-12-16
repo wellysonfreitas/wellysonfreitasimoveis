@@ -937,5 +937,185 @@
     "condominium": null,
     "distances": [],
     "mapUrl": null
+  },
+  {
+    "name": "Sense Beach Hall",
+    "slug": "sense-beach-hall",
+    "location": "Praia do Burgalhau, Maragogi - AL",
+    "startingPrice": 299000,
+    "description": "Lançamento da Fama em Maragogi, com studios, 1 e 2 quartos, complexo aquático de 1.400 m² e dois rooftops à beira-mar.",
+    "segmento": "Praia",
+    "gallery": "sense-beach-hall",
+    "imageFiles": [],
+    "typologies": [
+      {
+        "type": "Studio",
+        "area": "20,28–20,78 m²"
+      },
+      {
+        "type": "Studio Garden",
+        "area": "31,87–33,02 m²"
+      },
+      {
+        "type": "1 quarto",
+        "area": "26,86–27,20 m²"
+      },
+      {
+        "type": "1 quarto Garden",
+        "area": "45,45–46,07 m²"
+      },
+      {
+        "type": "2 quartos Lateral",
+        "area": "47,43 m²"
+      },
+      {
+        "type": "2 quartos Frente Mar",
+        "area": "49,20 m²"
+      },
+      {
+        "type": "2 quartos Garden Lateral",
+        "area": "84,17 m²"
+      },
+      {
+        "type": "2 quartos Garden Frente Mar",
+        "area": "110,06 m²"
+      }
+    ],
+    "amenities": [
+      "Complexo aquático de 1.400 m²",
+      "Dois rooftops à beira-mar",
+      "Academia",
+      "Duas saunas",
+      "Recovery pool",
+      "Restaurante",
+      "Minimercado",
+      "Ballroom",
+      "Espaços gourmet",
+      "Brinquedoteca",
+      "Cinema kids",
+      "Playground",
+      "Petplace",
+      "Serviço de manobrista"
+    ],
+    "builder": "Fama",
+    "delivery": null,
+    "condominium": null,
+    "distances": [],
+    "mapUrl": null,
+    "status": "Lançamento",
+    "bedrooms": "Studio, 1 e 2 quartos",
+    "area": "20,28 a 110,06 m²",
+    "fullDescription": "O Sense Beach Hall, da construtora Fama, fica na Praia do Burgalhau, em Maragogi. Studios a partir de R$ 299.000, 1 quarto a partir de R$ 415.000 e 2 quartos a partir de R$ 739.000. Opções Garden, laterais e frente mar, com complexo aquático de 1.400 m² e dois rooftops à beira-mar."
+  },
+  {
+    "name": "Naya Maragogi",
+    "slug": "naya-maragogi",
+    "location": "Praia do Camacho, Maragogi - AL",
+    "startingPrice": 297000,
+    "description": "Studios e 1 quarto na Praia do Camacho, com duas torres conectadas por rooftop panorâmico, duas piscinas integradas e estrutura para locação por temporada.",
+    "segmento": "Praia",
+    "gallery": "naya-maragogi",
+    "imageFiles": [],
+    "typologies": [
+      {
+        "type": "Studio"
+      },
+      {
+        "type": "1 quarto"
+      }
+    ],
+    "amenities": [
+      "Rooftop panorâmico",
+      "Duas piscinas integradas",
+      "Estrutura para locação por temporada"
+    ],
+    "builder": null,
+    "delivery": null,
+    "condominium": null,
+    "distances": [],
+    "mapUrl": null,
+    "status": "Lançamento",
+    "bedrooms": "Studio e 1 quarto"
+  },
+  {
+    "name": "Makai Acqua Resort",
+    "slug": "makai-acqua-resort",
+    "location": "Muro Alto, Ipojuca - PE",
+    "startingPrice": 389000,
+    "description": "Pronto em Muro Alto, com studio de 29,93 m² e 2 quartos, em uma estrutura de resort.",
+    "segmento": "Praia",
+    "gallery": "makai-acqua-resort",
+    "imageFiles": [],
+    "typologies": [
+      {
+        "type": "Studio",
+        "area": "29,93 m²"
+      },
+      {
+        "type": "2 quartos"
+      }
+    ],
+    "amenities": [
+      "Estrutura de resort"
+    ],
+    "builder": null,
+    "delivery": null,
+    "condominium": null,
+    "distances": [],
+    "mapUrl": null,
+    "status": "Pronto",
+    "bedrooms": "Studio e 2 quartos"
+  },
+  {
+    "name": "Auguri Carneiros",
+    "slug": "auguri-carneiros",
+    "location": "Praia dos Carneiros, Tamandaré - PE",
+    "startingPrice": 1409873,
+    "description": "Empreendimento em obra na Praia dos Carneiros, com entrega prevista para abril de 2027.",
+    "segmento": "Praia",
+    "gallery": "auguri-carneiros",
+    "imageFiles": [],
+    "typologies": [],
+    "amenities": [],
+    "builder": null,
+    "delivery": "abril de 2027",
+    "condominium": null,
+    "distances": [],
+    "mapUrl": null,
+    "status": "Em obra"
+  },
+  {
+    "name": "Beach Class Manguinhos",
+    "slug": "beach-class-manguinhos",
+    "location": "Praia de Manguinhos, Tamandaré - PE",
+    "startingPrice": 830710,
+    "description": "Conheça o Beach Class Manguinhos, na Praia de Manguinhos, em Tamandaré, e consulte as opções disponíveis.",
+    "segmento": "Praia",
+    "gallery": "beach-class-manguinhos",
+    "imageFiles": [],
+    "typologies": [],
+    "amenities": [],
+    "builder": null,
+    "delivery": null,
+    "condominium": null,
+    "distances": [],
+    "mapUrl": null
+  },
+  {
+    "name": "My Beach Experience",
+    "slug": "my-beach-experience",
+    "location": "Praia de Muro Alto, Ipojuca - PE",
+    "startingPrice": 810000,
+    "description": "Conheça o My Beach Experience e consulte as opções disponíveis para o seu próximo imóvel de praia.",
+    "segmento": "Praia",
+    "gallery": "my-beach-experience",
+    "imageFiles": [],
+    "typologies": [],
+    "amenities": [],
+    "builder": null,
+    "delivery": null,
+    "condominium": null,
+    "distances": [],
+    "mapUrl": null
   }
 ]

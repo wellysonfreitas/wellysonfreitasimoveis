@@ -9,7 +9,7 @@ it("emits an individual static document and preview image for every remaining pr
   const context = { emitFile: (file: { fileName: string; source: string | Uint8Array }) => { emitted.push(file); return file.fileName; } };
   const bundle = { "index.html": { type: "asset", source: '<head><title>Home</title><link rel="canonical" href="https://wellysonfreitasimoveis.netlify.app/" /></head><script src="/assets/app.js"></script>' } };
   Reflect.apply(hook.handler, context, [{}, bundle, true]);
-  expect(emitted.filter((f) => f.fileName.startsWith("empreendimento/"))).toHaveLength(33);
+  expect(emitted.filter((f) => f.fileName.startsWith("empreendimento/"))).toHaveLength(39);
   expect(emitted.filter((f) => f.fileName.startsWith("property-previews/"))).toHaveLength(33);
   const praca = emitted.find((f) => f.fileName === "empreendimento/praca-dos-aracas/index.html");
   expect(praca?.source).toContain('<title>Praça dos Araçás | Wellyson Freitas Imóveis</title>');
@@ -18,4 +18,10 @@ it("emits an individual static document and preview image for every remaining pr
   const sitemap = emitted.find((f) => f.fileName === "sitemap.xml");
   expect(sitemap?.source).toContain('/empreendimento/praca-dos-aracas');
   expect(sitemap?.source).not.toContain('vale-caxanga');
+  for (const slug of ["sense-beach-hall", "naya-maragogi", "makai-acqua-resort", "auguri-carneiros", "beach-class-manguinhos", "my-beach-experience"]) {
+    const document = emitted.find((file) => file.fileName === `empreendimento/${slug}/index.html`);
+    expect(document?.source).toContain('/__l5e/assets-v1/');
+    expect(document?.source).toContain(`/empreendimento/${slug}`);
+    expect(sitemap?.source).toContain(`/empreendimento/${slug}`);
+  }
 });
